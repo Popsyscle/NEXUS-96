@@ -1,0 +1,10 @@
+INPUT n
+CMP 0
+JLT 9
+PRINT
+JZ 8
+SUB 1
+JMP 4
+HALT
+TEXT Introduce un numero no negativo
+HALT

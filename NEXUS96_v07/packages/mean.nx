@@ -1,0 +1,8 @@
+TEXT Two numbers
+INPUT x
+INPUT y
+GET x
+ADD y
+DIV 2
+PRINT
+HALT

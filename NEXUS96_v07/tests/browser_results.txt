@@ -1,0 +1,1 @@
+PASS browser: login, auth failure, password masking, command history, editor, save, run, input routing, escaping, clear, logout (mock API, Chromium).

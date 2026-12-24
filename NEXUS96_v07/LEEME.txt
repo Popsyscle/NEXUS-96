@@ -1,0 +1,83 @@
+NEXUS-96 v0.7 — UNIX / NETWORK EDITION
+Arduino UNO R4 WiFi / RA4M1 + ESP32-S3
+
+INSTALACION
+1. Antes de actualizar, copia el contenido de los slots y archivos importantes (cat 0..3, tree /, cat RUTA). Se mantienen ambos formatos de EEPROM de v0.6 (se aprovecha espacio libre de los slots para las credenciales); no se garantiza que una operación de carga conserve los datos. Si habías configurado STA o cambiado claves, copia tus ajustes de Config.h manualmente al nuevo proyecto.
+2. Descomprime y abre NEXUS96/NEXUS96.ino. Mantén los .h en esa carpeta. Arduino IDE: Arduino UNO R4 WiFi (Arduino UNO R4 Boards), puerto correcto. Verificar y Subir. No se necesitan bibliotecas externas: WiFiS3, WiFiSSLClient, EEPROM y Arduino_LED_Matrix del núcleo oficial.
+3. Por defecto: Wi-Fi NEXUS-96 / nexus123. Navegador http://192.168.4.1 (si no coincide, mira el monitor serie). Clave terminal 9630. Mantén la conexión aunque el teléfono avise que no tiene Internet.
+4. Monitor Serie: 115200 baudios, Nueva línea. Escribe help. La consola serie física no solicita contraseña.
+5. Claves de prueba débiles, HTTP local sin TLS: usa solo un entorno de confianza. Cambia las claves en Config.h antes de usar STA. No publiques el servidor ni abras puertos del router. No pongas tu Config.h con credenciales en un repositorio público.
+
+ARCHIVOS
+pwd; ls; ls /; tree /; cd /home; cd ..; mkdir projects; touch file.txt; write file.txt Hola; cat file.txt; cp file.txt copia.txt; mv copia.txt otro.txt; rm otro.txt; rmdir projects; df; neofetch.
+Los comandos son individuales: no uses ; para encadenar comandos de shell. El ; solo separa instrucciones de la VM en un programa inline. Las rutas pueden ser absolutas o relativas, sin espacios, maximo 63 caracteres ASCII (letras, numeros, / . _ -). Un único directorio actual compartido por terminal serie y web. La raiz y los directorios base son virtuales y no se pueden borrar. /tmp también es persistente en esta versión. cp/mv operan sobre archivos, mv necesita espacio para una copia y no sobreescribe. No hay permisos Unix reales, procesos ni redirecciones de shell.
+
+MEMORIA
+EEPROM de 8192 B: primeros 2048 B para los cuatro slots de la v0.2 (slots, cat 0, save 0 TEXTO, run 0, rm 0); otros 6144 B para 12 registros de 512 B cada uno. Cada fichero tiene 432 B de contenido máximo (texto), cada directorio personalizado ocupa un registro. Capacidad útil nueva máxima 5184 B si los 12 son ficheros. No guarda archivos binarios. CRC por registro; una escritura interrumpida puede perder el registro que se está actualizando, no es un sistema transaccional. Evita escrituras repetitivas innecesarias (desgaste de flash). No es un disco USB ni una ampliación de RAM. df muestra los registros usados.
+
+NANO (solo navegador)
+nano /home/demo.nx
+Introduce cada línea de texto y pulsa Enter. Comandos .show, .undo, .clear, .run, .save, .exit, .help. .run ejecuta el buffer en la VM y no en el PC; .exit descarta cambios no guardados. Para contestar INPUT en el editor, usa .input VAL; .cancel cancela la VM y .status muestra su estado. También funciona edit 0 para los slots antiguos. Se guardan los cambios con .save.
+Ejemplo de programa:
+SET 7
+ADD 5
+PRINT
+HALT
+Luego .save, .exit y run /home/demo.nx. run demo y vmhelp conservados. run SET 7; ADD 5; PRINT; HALT sigue disponible.
+
+INTERNET Y GITHUB (v0.7)
+Modo AP por defecto; no necesita monitor serie para configurar Internet. En la terminal web:
+net set NOMBRE DE TU WIFI
+Escribe la clave en el siguiente campo enmascarado (8..63 caracteres ASCII imprimibles, SSID 1..32 bytes). No se guarda en el historial. No uses read/input para contraseñas. net status muestra el SSID, no la contraseña. net forget borra el registro. Credenciales sin cifrar en los 100 bytes libres repartidos por el final de los slots antiguos. El servidor HTTP no está cifrado: cambia las claves AP/panel de demostración en Config.h antes de guardar la clave del router. No publicar credenciales ni abrir puertos. Red 2,4 GHz de confianza.
+net test: encola prueba de conexión al router (no comprueba Internet). Al cerrar la respuesta HTTP se detiene el AP y el servidor, se conecta al router temporalmente, se ejecuta la tarea y se recupera el AP. No hay reinicio del RA4M1. Reconecta manualmente a NEXUS-96 si el móvil no lo hace solo; vuelve a entrar en http://192.168.4.1 y escribe net result. El último resultado está en RAM. Si falla la red o descarga, también intenta volver al AP; si falla la restauración, reintenta cada 5 s aproximadamente. Un corte de alimentación cancela la tarea y arranca en AP (configuración de fábrica). El cambio AP/STA real todavía no está verificado en la placa.
+repo set TU_USUARIO/NEXUS-96: guarda URL raw de GitHub para repositorio público, rama main, carpeta packages. Ocupa un registro en /etc/repo.conf. repo show / repo forget. No hace falta recompilar. No subas tu Config.h modificado con credenciales personales. El ZIP incluye la estructura lista para publicar, no un repositorio ya creado.
+nxpkg update: descarga packages/index.txt (hasta 432 B) en caché RAM. Reconecta y ejecuta net result y nxpkg search. nxpkg install triple: descarga packages/triple.nx, refresca catálogo si es necesario, guarda /usr/apps/triple.nx y vuelve al AP. run /usr/apps/triple.nx ejecuta localmente. nxpkg list / nxpkg remove triple. Catálogo integrado: counter, hello, square, binary, adder, compare (no requieren Internet). Paquetes remotos: nombres en minúscula, dígitos, guion y guion bajo hasta 24 caracteres; añade nombre sin extensión al índice y nombre.nx (max 432 B). No hay firmas; no se ejecutan automáticamente.
+curl https://HOST/file.txt
+wget https://HOST/file.txt /home/file.txt
+También encolan conexión temporal desde AP. Consulta net result tras volver. HTTPS con WiFiSSLClient, CA predeterminada, HTTP 200, puerto 443, hasta 432 bytes, sin binarios, compresión ni redirecciones. Timeout de aplicación sujeto al firmware ESP32. Sin ping. El modo STA fijo de Config.h se mantiene para pruebas avanzadas, no es necesario para el flujo descrito. El firmware no cambia el ESP32 permanentemente.
+
+VARIABLES DE SHELL (v0.6)
+set nombre Ada
+set x=7
+set y 5
+echo Hola $nombre
+calc $x + $y
+let total $x * $y
+printenv total
+vars
+unset total
+read ciudad
+input Oviedo
+echo $ciudad
+writevar /home/city.txt ciudad
+unset ciudad
+readvar /home/city.txt ciudad
+
+16 variables de texto en RAM, nombres ASCII de 1..15 caracteres (letras, números, guion bajo; no empezar con número), valores hasta 95 bytes. Sensibles a mayúsculas. set NAME=valor o set NAME valor guarda literalmente. let NAME [operando] o let NAME [a operador b] evalúa un entero con signo de 16 bits; + - * / %, espacios entre operandos. calc también admite %. Se admite $NAME y ${NAME}, $$ produce un signo dólar literal, las variables desconocidas dan error. Expansión únicamente en echo, calc, let (expresión), cd, ls, tree, mkdir, rmdir, touch, cat, rm, cp, mv, wc, head, tail, hex. No hay expansión recursiva, ni sustitución de comandos, ni pipes, ni redirecciones, ni ejecución de código del PC. write/save y run conservan el código/texto literalmente. Los nombres de variables de shell no se comparten con la VM.
+read NAME solicita una entrada; contesta con input TEXTO (en la terminal web o serie), status muestra si hay algo pendiente, cancel cancela. No es un input secreto: no introduzcas contraseñas. Las variables desaparecen al reiniciar; writevar ARCHIVO NAME y readvar ARCHIVO NAME permiten guardar y restaurar valores individuales usando la EEPROM. El archivo debe existir para readvar; writevar crea o sustituye un archivo. Todas las sesiones comparten el estado de un solo usuario; utiliza una terminal a la vez. Cerrar el navegador o logout no cancela automáticamente una entrada pendiente; usa cancel.
+
+UTILIDADES DE ARCHIVOS
+append ARCHIVO texto (añade una nueva línea al final de un archivo existente; máximo 432 bytes)
+wc ARCHIVO (líneas, palabras, bytes)
+head ARCHIVO / tail ARCHIVO (primeras/últimas cinco líneas)
+grep PALABRA ARCHIVO (subcadena literal, sensible a mayúsculas, no regex)
+hex ARCHIVO (bytes en hexadecimal)
+
+VM INTERACTIVA (v0.6)
+run INPUT x; INPUT y; GET x; ADD y; PRINT; HALT
+input 7
+input 5
+Resultado: A = 12 y HALT OK. INPUT conserva el contador de programa, acumulador, memoria y variables sin bloquear la terminal ni reiniciar la VM. Las operaciones que no ejecutan otra VM siguen disponibles. Un nuevo run no sustituye un programa pausado; input o cancel para terminarlo. El programa solo avanza cuando se entrega un entero válido. Si estás dentro de nano: .run, .input 7, .input 5. No hace falta salir del editor. .cancel detiene el programa; .status consulta el estado.
+
+LET nombre valor: crea/asigna variable numérica, literal o variable existente.
+GET nombre: copia variable al acumulador A.
+PUT nombre: copia A a variable.
+INPUT [nombre]: pide entero y lo guarda en A, y opcionalmente en nombre.
+PRINT [operando]: imprime A, número o variable. BIN [operando]: binario de 8 bits para 0..255.
+TEXT mensaje: muestra texto literal. NEG: cambia el signo de A.
+CMP operando: compara A con el operando sin modificar A.
+JE, JNE, JLT, JGT, JLE, JGE línea: salto según última comparación (igual, distinto, menor, mayor, menor/igual, mayor/igual). Debe haberse ejecutado CMP antes. JZ/JNZ siguen comprobando A, independientemente de CMP.
+SET, ADD, SUB, MUL, DIV, MOD, CMP aceptan números, nombres o $nombre. STORE/LOAD mantienen las 16 celdas numeradas. Saltos por número de línea 1-based incluyendo líneas en blanco y comentarios. Inline separa instrucciones con ; (no dentro de textos); # inicia comentario. Variables y memoria de VM se reinician al comenzar un nuevo programa. 16 variables numéricas por programa, rango -32768..32767, 480 bytes y 64 líneas de fuente, 512 pasos y 64 salidas acumulados incluso tras pausas, respuesta de texto limitada. No hay acceso de la VM a la red, archivos, pines o comandos del ordenador. Ejemplos adicionales en examples/.
+
+PRUEBAS
+775 comprobaciones de regresión C++ con bibliotecas simuladas, ASan/UBSan; prueba adicional de red (credenciales, persistencia, cambio AP/STA, fallo de conexión, instalación, fallo de descarga y restauración simulados); Chromium con API simulada incluyendo campo de contraseña. Consulta tests/*.txt. No compilado con núcleo Renesas real ni probado físicamente. No incluye HID, USB host ni ejecución de comandos en el PC. No modifica firmware del ESP32. Conserva claves temporales de v0.6; cámbialas antes de almacenar una contraseña real.

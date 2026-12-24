@@ -1,0 +1,7 @@
+INPUT numero
+CMP 10
+JLT 6
+TEXT Diez o mas
+HALT
+TEXT Menor de diez
+HALT
