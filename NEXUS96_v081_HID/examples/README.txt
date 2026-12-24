@@ -1,0 +1,1 @@
+Copia las instrucciones al editor nano /home/adder.nx (un Enter por línea), .save, .exit y run /home/adder.nx. O usa nxpkg install adder y run /usr/apps/adder.nx. Para responder INPUT usa input VALOR; dentro de nano, .input VALOR. Los ejemplos no se ejecutan automáticamente.

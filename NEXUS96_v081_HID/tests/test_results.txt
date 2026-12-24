@@ -1,0 +1,776 @@
+OK AP boot with mock
+OK command status
+OK system IP
+OK command status
+OK WiFi cache
+OK command status
+OK local guide
+OK command status
+OK calc
+OK command status
+OK calc divide zero
+OK command status
+OK VM addition
+OK command status
+OK VM loop
+OK command status
+OK VM runaway bounded
+OK command status
+OK VM overflow
+OK command status
+OK VM memory and hex
+OK command status
+OK invalid binary
+OK command status
+OK invalid jump
+OK command status
+OK division overflow
+OK command status
+OK unknown VM op rejected
+OK command status
+OK long VM source
+OK command status
+OK save slot
+OK command status
+OK load slot
+OK command status
+OK identical save skipped
+OK command status
+OK max-size slot
+OK command status
+OK max-size read
+OK command status
+OK CRC corruption rejected
+OK command status
+OK erase slot
+OK command status
+OK command status
+OK command status
+OK command status
+OK matrix 96 pixels
+OK command status
+OK matrix off
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK serve terminal
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK auth rejected
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK API calculator
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK GET API rejected
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK HTTP body bounded
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK chunked rejected
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK duplicate token rejected
+OK command status
+OK terminal help
+OK command status
+OK uname version
+OK command status
+OK pwd
+OK command status
+OK ip
+OK command status
+OK memory report
+OK command status
+OK echo
+OK command status
+OK inline VM
+OK command status
+OK inline save
+OK command status
+OK cat alias
+OK command status
+OK saved program run
+OK command status
+OK ls alias
+OK command status
+OK rm alias
+OK command status
+OK command status
+OK matrix pixel
+OK command status
+OK command status
+OK matrix output
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK API inline VM
+OK HTTP header complete
+OK HTTP content length exists
+OK HTTP length matches body
+OK terminal HTML
+OK command status
+OK mkdir
+OK command status
+OK cd
+OK command status
+OK file save
+OK command status
+OK file read
+OK command status
+OK file VM
+OK command status
+OK directory list
+OK command status
+OK copy
+OK command status
+OK move
+OK command status
+OK parent
+OK command status
+OK command status
+OK tree
+OK command status
+OK packages
+OK command status
+OK install
+OK command status
+OK package execution
+OK command status
+OK package list
+OK command status
+OK command status
+OK HTTP fixed body
+OK HTTP chunks
+OK HTTP limit
+OK URL rejects spaces
+OK command status
+OK filesystem count
+OK command status
+OK curl via mock TLS
+OK command status
+OK wget via mock TLS
+OK command status
+OK download persisted
+OK command status
+OK command status
+OK failed download preserves file
+OK command status
+OK locate record
+OK command status
+OK command status
+OK CRC isolates bad record
+OK command status
+OK shell string variable
+OK command status
+OK shell expansion
+OK command status
+OK braced expansion
+OK command status
+OK literal dollar
+OK command status
+OK command status
+OK command status
+OK command status
+OK shell calculation expansion
+OK command status
+OK command status
+OK let arithmetic
+OK command status
+OK modulo
+OK command status
+OK command status
+OK command status
+OK command status
+OK command status
+OK command status
+OK shell input state
+OK command status
+OK command status
+OK command status
+OK shell read value
+OK command status
+OK command status
+OK command status
+OK command status
+OK variable persisted as file
+OK command status
+OK command status
+OK wc
+OK command status
+OK grep
+OK command status
+OK head
+OK command status
+OK tail
+OK command status
+OK hex file
+OK command status
+OK command status
+OK command status
+OK command status
+OK command status
+OK VM variables
+OK command status
+OK VM first pause
+OK command status
+OK VM waiting status
+OK command status
+OK new run does not overwrite paused VM
+OK command status
+OK command status
+OK invalid input retains state
+OK command status
+OK VM second pause
+OK command status
+OK VM resume with prior state
+OK command status
+OK bare input
+OK command status
+OK bare input resume
+OK command status
+OK comparison true branch
+OK command status
+OK comparison false branch
+OK command status
+OK comparison flag required
+OK command status
+OK variables isolated per VM run
+OK command status
+OK NEG overflow
+OK command status
+OK command status
+OK command status
+OK command status
+OK VM cancel resets state
+OK command status
+OK command status
+OK file/package VM pause
+OK command status
+OK command status
+OK file/package VM resume
+OK command status
+OK command status
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK input loop resumes
+OK command status
+OK command status
+OK step limit across pauses
+OK command status
+OK step limit closes VM
+OK command status
+OK bounded response text
+PASS 775 checks (host simulation, not physical board)

@@ -1,0 +1,1 @@
+PASS HID fixed-text lab: idle, init, preview, arm/run, countdown, expiry, order, snapshot, cancellation, invalid opcode/path, preserved files, write failure, STA restriction, network cancellation, reset (mock hardware)

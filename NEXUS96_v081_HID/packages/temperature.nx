@@ -1,0 +1,7 @@
+TEXT Celsius to Fahrenheit
+INPUT c
+MUL 9
+DIV 5
+ADD 32
+PRINT
+HALT

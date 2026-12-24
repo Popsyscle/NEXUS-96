@@ -1,0 +1,8 @@
+TEXT Introduce dos numeros
+INPUT x
+INPUT y
+GET x
+ADD y
+PUT total
+PRINT total
+HALT
