@@ -2,3 +2,5 @@ triple
 mean
 temperature
 countup
+snake
+graphics
