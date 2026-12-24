@@ -1,0 +1,48 @@
+#NXG
+v[1]=-16
+v[2]=1
+v[3]=16
+v[4]=-1
+d=2
+n=85
+q[0]=n
+p[n]=1
+tile n 10
+:f
+f=?192
+if p[f] f
+tile f 12
+:l
+wait 160
+key k
+if k<1|k>4 m
+if (k+2)%4=d%4 m
+d=k
+:m
+m=n+v[d]
+if m<0|m>191 e
+if d=2&m%16=0 e
+if d=4&n%16=0 e
+if m=f g
+z=q[t]
+p[z]=0
+tile z 0
+t=(t+1)%192
+if p[m] e
+:s
+h=(h+1)%192
+q[h]=m
+p[m]=1
+tile m 10
+n=m
+if s=191 w
+if n=f f
+goto l
+:g
+s=s+1
+score s
+goto s
+:e
+halt GAME OVER
+:w
+halt YOU WIN
